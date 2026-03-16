@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Q3 Seatwork 2 - Product Locator</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+}
+
+.container-box{
+    background: rgba(0,0,0,0.7);
+    padding: 30px;
+    margin-top: 80px;
+    border-radius: 15px;
+}
+
+button{
+    margin-top:10px;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="container-box">
+
+<h1>Gaming Laptop Product Locator</h1>
+
+<p>
+Enter your **budget** and the system will suggest a gaming laptop brand 
+and where you can buy it.
+</p>
+
+<input type="number" id="budget" class="form-control" placeholder="Enter your budget in PHP">
+
+<button class="btn btn-primary" onclick="findLaptop()">Find Laptop</button>
+
+<p id="result"></p>
+
+<br>
+
+<h3>Available Stores</h3>
+
+<p>VillMan Computers</p>
+<p>Silicon Valley</p>
+
+<p>
+Visit 
+<a href="https://www.villman.com" target="_blank">
+VillMan Official Website
+</a>
+</p>
+
+</div>
+</div>
+
+<script>
+
+function findLaptop(){
+
+    let budget = document.getElementById("budget").value;
+
+    let resultText = "";
+
+    if(budget >= 80000){
+        resultText = "Recommended Brand: ASUS ROG<br>Store: VillMan Computers";
+    }
+    else if(budget >= 50000){
+        resultText = "Recommended Brand: Acer Nitro<br>Store: Silicon Valley";
+    }
+    else if(budget >= 30000){
+        resultText = "Recommended Brand: Lenovo IdeaPad Gaming<br>Store: VillMan Computers";
+    }
+    else{
+        resultText = "Budget too low for a gaming laptop.";
+    }
+
+    document.getElementById("result").innerHTML = resultText;
+}
+
+</script>
+
+</body>
+</html>
